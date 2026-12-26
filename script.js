@@ -1,12 +1,5 @@
 'use strict';
 
-/*
- * Слайдер «Completed projects».
- * Единая структура данных слайдов + одна универсальная функция переключения,
- * которая обновляет все элементы слайда: поля, фотографию и активные состояния
- * ссылок и точек. Кольцевая логика: после последнего слайда открывается первый.
- */
-
 const SLIDES = [
   {
     link: 'Rostov-on-Don, Admiral',
@@ -53,11 +46,6 @@ const elements = {
   nextButton: document.querySelector('.slider__arrow_next'),
 };
 
-/**
- * Универсальная функция переключения слайдов.
- * Принимает любой индекс (в том числе отрицательный и за пределами массива)
- * и нормализует его по кольцу.
- */
 function showSlide(index) {
   const total = SLIDES.length;
   state.index = ((index % total) + total) % total;
