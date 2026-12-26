@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макет слайдера «Slider» (Figma) — справочный материал для реализации</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; color: #222; margin: 0; padding: 24px; }
+  h1 { font-size: 22px; } h2 { font-size: 18px; margin-top: 32px; border-bottom: 2px solid #dcca7d; padding-bottom: 4px; }
+  table { border-collapse: collapse; background: #fff; margin: 12px 0; }
+  th, td { border: 1px solid #ccc; padding: 6px 10px; font-size: 13px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  figure { margin: 16px 0; } figcaption { font-size: 13px; color: #555; margin-top: 6px; }
+  img { max-width: 100%; height: auto; border: 1px solid #999; display: block; }
+  .swatch { display: inline-block; width: 14px; height: 14px; border: 1px solid #999; vertical-align: middle; margin-right: 6px; }
+  code { background: #eee; padding: 1px 4px; border-radius: 3px; }
+  .note { background: #fff8e1; border-left: 4px solid #dcca7d; padding: 8px 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<h1>Макет слайдера «Slider» (Figma) — справочный материал</h1>
+
+<p>
+  Источник макета: <a href="https://www.figma.com/file/D4rkmpfIjEC3GwYBPgE1vd/Slider">figma.com/file/D4rkmpfIjEC3GwYBPgE1vd/Slider</a><br>
+  Фреймы в файле: <code>Desktop - 1</code>, <code>Desktop - 2</code>, <code>Desktop - 3</code> — по одному на слайд слайдера.
+  Размер фрейма в макете ≈ <strong>1440 × 784 px</strong>. Скриншоты ниже сняты из Figma с retina-масштабом (2158 × 1176 px).
+</p>
+
+<p class="note">
+  Это три состояния одного и того же слайдера: меняется фотография, активная ссылка в верхнем меню, активная точка
+  и значения полей слева. Всё остальное (заголовок, абзац-описание, структура, стрелки) одинаково на всех слайдах.
+  Названия CSS-классов в задании нужно выбрать самостоятельно единообразно — макет задаёт только внешний вид.
+</p>
+
+<h2>1. Скриншоты состояний (три фрейма макета)</h2>
+
+<figure>
+  <img src="figma-desktop-1.png" alt="Слайд 1: Rostov-on-Don, Admiral — активна первая ссылка и первая точка">
+  <figcaption><strong>Desktop - 1</strong> — слайд 1. Активна ссылка «ROSTOV-ON-DON, ADMIRAL» (золотая, с подчёркиванием), активна первая точка, город: Rostov-on-Don, LCD admiral.</figcaption>
+</figure>
+
+<figure>
+  <img src="figma-desktop-2.png" alt="Слайд 2: Sochi Thieves — активна вторая ссылка и вторая точка">
+  <figcaption><strong>Desktop - 2</strong> — слайд 2. Активна ссылка «SOCHI THIEVES», активна вторая точка, город: Sochi, Thieves.</figcaption>
+</figure>
+
+<figure>
+  <img src="figma-desktop-3.png" alt="Слайд 3: Rostov-on-Don Patriotic — активна третья ссылка и третья точка">
+  <figcaption><strong>Desktop - 3</strong> — слайд 3. Активна ссылка «ROSTOV-ON-DON PATRIOTIC», активна третья точка, город: Rostov-on-Don, Patriotic.</figcaption>
+</figure>
+
+<h2>2. Структура слайда (раскладка по макету)</h2>
+<p>Тёмная страница, две колонки. Слева — текстовый блок и управляющие элементы, справа — фотография объекта.</p>
+<table>
+  <tr><th>Элемент</th><th>Описание по макету</th></tr>
+  <tr><td>Верхнее меню (ссылки)</td>
+      <td>Над правой колонкой, три ссылки заглавными буквами: <code>ROSTOV-ON-DON, ADMIRAL</code>,
+      <code>SOCHI THIEVES</code>, <code>ROSTOV-ON-DON PATRIOTIC</code>. Неактивные — серые; активная — золотая
+      с тонкой золотой линией-подчёркиванием. Клик по ссылке включает соответствующий слайд.</td></tr>
+  <tr><td>Заголовок</td>
+      <td>«COMPLETED PROJECTS» — жирный serif, заглавные, золотой цвет, в две строки; справа от второй строки короткая горизонтальная золотая линия.</td></tr>
+  <tr><td>Абзац-описание</td>
+      <td>Один и тот же текст на всех слайдах (см. таблицу данных ниже), белый, sans-serif, три строки.</td></tr>
+  <tr><td>Поля (2 × 2)</td>
+      <td>Четыре пары «заголовок — значение»: <code>CITY:</code>, <code>APARTMENT AREA:</code>,
+      <code>REPAIR TIME:</code>, <code>REPAIR COST:</code>. Заголовки полей — золотые, serif, заглавные, с двоеточием;
+      значения — белые, sans-serif. Значение CITY занимает две строки.</td></tr>
+  <tr><td>Управляющие элементы</td>
+      <td>Под полями, в одну строку: стрелка «назад» (тонкая линия с наконечником) — три кружка-точки — стрелка «вперёд».
+      Стрелки переключают слайды по кольцу (после слайда №3 снова открывается слайд №1). Точки включают нужный слайд.
+      Неактивные точки серые <code>#5a5a5a</code>, активная — белая и чуть большего диаметра. Стрелки белые.</td></tr>
+  <tr><td>Фотография</td>
+      <td>Справа, прямоугольник ≈ 672 × 478 px в координатах макета; меняется вместе со слайдом (свое изображение для каждого объекта).</td></tr>
+</table>
+
+<h2>3. Данные слайдов (тексты из макета — дословно)</h2>
+<table>
+  <tr><th>№</th><th>Ссылка меню (заголовок слайда)</th><th>CITY:</th><th>APARTMENT AREA:</th><th>REPAIR TIME:</th><th>REPAIR COST:</th><th>Активное состояние</th></tr>
+  <tr><td>1</td><td>ROSTOV-ON-DON, ADMIRAL</td><td>Rostov-on-Don<br>LCD admiral</td><td>81 m2</td><td>3.5 months</td><td>Upon request</td><td>ссылка 1, точка 1</td></tr>
+  <tr><td>2</td><td>SOCHI THIEVES</td><td>Sochi<br>Thieves</td><td>105 m2</td><td>4 months</td><td>Upon request</td><td>ссылка 2, точка 2</td></tr>
+  <tr><td>3</td><td>ROSTOV-ON-DON PATRIOTIC</td><td>Rostov-on-Don<br>Patriotic</td><td>93 m2</td><td>3 months</td><td>Upon request</td><td>ссылка 3, точка 3</td></tr>
+</table>
+<p>Абзац-описание (общий для всех слайдов): «Only a small part of the work performed by our company is presented on the site.
+For 14 years on in the construction market we have made happy more than 1000 families».</p>
+
+<h2>4. Палитра (снята пиксельно со скриншотов)</h2>
+<table>
+  <tr><th>Роль</th><th>Цвет</th><th>Пример</th></tr>
+  <tr><td>Фон страницы / фрейма</td><td><span class="swatch" style="background:#131313"></span><code>#131313</code></td><td>тёмный фон</td></tr>
+  <tr><td>Золотой акцент (заголовок, активная ссылка, заголовки полей, линия)</td><td><span class="swatch" style="background:#dcca7d"></span><code>#dcca7d</code></td><td>«COMPLETED PROJECTS», «CITY:»</td></tr>
+  <tr><td>Белый (текст, значения, стрелки, активная точка)</td><td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td><td>абзац, значения полей</td></tr>
+  <tr><td>Серый (неактивные ссылки, неактивные точки)</td><td><span class="swatch" style="background:#5a5a5a"></span><code>#5a5a5a</code></td><td>«SOCHI THIEVES» на слайде 1</td></tr>
+</table>
+
+<h2>5. Примерная геометрия (в px координат макета, ≈)</h2>
+<table>
+  <tr><th>Элемент</th><th>Позиция / размер (≈)</th></tr>
+  <tr><td>Фрейм (страница слайда)</td><td>1440 × 784</td></tr>
+  <tr><td>Верхнее меню</td><td>строка y ≈ 110–125; старт x ≈ 626 (выровнено по левому краю фото)</td></tr>
+  <tr><td>Заголовок «COMPLETED PROJECTS»</td><td>x ≈ 145; строки y ≈ 180–205 и y ≈ 215–240</td></tr>
+  <tr><td>Абзац</td><td>x ≈ 145; y ≈ 280–345 (три строки)</td></tr>
+  <tr><td>Поля: колонка 1 / колонка 2</td><td>x ≈ 145 / x ≈ 328; ряд 1 y ≈ 405–460, ряд 2 y ≈ 530–585</td></tr>
+  <tr><td>Стрелка «назад» / точки / стрелка «вперёд»</td><td>строка y ≈ 640–660; назад x ≈ 133–175; точки x ≈ 207, 233, 260 (шаг ≈ 26); вперёд x ≈ 300–340</td></tr>
+  <tr><td>Фотография</td><td>x ≈ 626–1298; y ≈ 174–652 (≈ 672 × 478)</td></tr>
+</table>
+
+<h2>6. Типографика и прочие детали</h2>
+<ul>
+  <li>Заголовок, заголовки полей и ссылки меню — <strong>serif</strong>, заглавные буквы, заметный межбуквенный интервал (letter-spacing).</li>
+  <li>Абзац и значения полей — <strong>sans-serif</strong>, обычный регистр.</li>
+  <li>Активная ссылка меню подчёркнута тонкой золотой линией; у неактивных подчёркивания нет.</li>
+  <li>Стрелки — тонкие горизонтальные линии с треугольным наконечником на конце (не «жирные» кнопки).</li>
+  <li>Точки — маленькие кружки ≈ 8–10 px; активная белая и чуть крупнее неактивных серых.</li>
+  <li>Отступы: левый текстовый блок начинается x ≈ 145; между колонками и полями сохранены большие вертикальные отступы, как на скриншотах.</li>
+</ul>
+
+<p style="font-size:12px;color:#777;margin-top:24px">
+  Файлы подготовлены как справочные для выполнения задания «Слайдер для сайта» (SkillFactory, MIFIDEV-3sem).
+  Скриншоты: <code>figma-desktop-1.png</code>, <code>figma-desktop-2.png</code>, <code>figma-desktop-3.png</code>.
+</p>
+
+</body>
+</html>
