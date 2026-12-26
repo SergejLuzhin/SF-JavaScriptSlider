@@ -102,4 +102,4 @@ elements.links.forEach((link, i) => {
   });
 });
 
-showSlide(0);
+showSlide(0); 
